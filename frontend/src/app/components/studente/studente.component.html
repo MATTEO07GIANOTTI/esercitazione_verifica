@@ -1,0 +1,21 @@
+<main>
+  <section class="card">
+    <h2>I miei voti</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Materia</th>
+          <th>Voto</th>
+          <th>Data</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let voto of voti">
+          <td>{{ voto.subject }}</td>
+          <td>{{ voto.grade }}</td>
+          <td>{{ voto.created_at | date: 'short' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</main>
