@@ -1,0 +1,32 @@
+<main>
+  <section class="card">
+    <h2>Area Docente - Inserimento Voto</h2>
+    <input [(ngModel)]="student_name" placeholder="Nome studente" />
+    <input [(ngModel)]="subject" placeholder="Materia" />
+    <input [(ngModel)]="grade" type="number" step="0.25" placeholder="Voto" />
+    <button (click)="salvaVoto()">Salva voto</button>
+    <p>{{ feedback }}</p>
+  </section>
+
+  <section class="card">
+    <h3>Tutti i voti degli studenti</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Studente</th>
+          <th>Materia</th>
+          <th>Voto</th>
+          <th>Data</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let voto of voti">
+          <td>{{ voto.student_name }}</td>
+          <td>{{ voto.subject }}</td>
+          <td>{{ voto.grade }}</td>
+          <td>{{ voto.created_at | date: 'short' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</main>
